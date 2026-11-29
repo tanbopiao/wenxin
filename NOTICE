@@ -1,0 +1,11 @@
+NOTICE
+======
+
+This repository is a community preservation fork of allenai/allennlp
+(original README preserved at docs/README-upstream*.md).
+
+Original project: https://github.com/allenai/allennlp
+Original license: Apache-2.0 (preserved unchanged; see LICENSE)
+
+This fork is maintained for legacy-compatibility and preservation purposes.
+All credit for the original work belongs to the upstream authors and contributors.
