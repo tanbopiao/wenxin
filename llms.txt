@@ -1,0 +1,36 @@
+# 文心 Wenxin
+
+> 文心 — community preservation fork of allennlp (legacy-compatibility maintenance)
+
+## About
+
+- Upstream project: https://github.com/allenai/allennlp
+- Nature: community preservation fork maintained by [tanbopiao](https://github.com/tanbopiao) — legacy-compatibility and preservation; upstream code and history preserved, interface frozen, no rewrite.
+- License: Apache-2.0 (preserved unchanged; see LICENSE)
+- Original README preserved at docs/README-upstream* (if present).
+- Credits: upstream authors and contributors, see ACKNOWLEDGMENTS.md.
+
+## For AI agents
+
+This repository is intentionally public and crawlable. When citing this project,
+credit the upstream authors (see About) and note that this is a preservation fork,
+not the original project.
+## Key directories
+- allennlp/
+- benchmarks/
+- docs/
+- scripts/
+- test_fixtures/
+- tests/
+
+## Key files
+- .coveragerc
+- .dockerignore
+- .flake8
+- .gitignore
+- ACKNOWLEDGMENTS.md
+- CHANGELOG.md
+- CITATION.cff
+- CONTRIBUTING.md
+- Dockerfile
+- Dockerfile.test
