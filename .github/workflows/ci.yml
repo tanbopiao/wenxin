@@ -377,6 +377,10 @@ jobs:
 
     - name: Install core package
       run: |
+        # checklist 0.0.11 sdist cannot build under PEP 517 isolation (its setup.py
+        # shells out to pip and needs notebook<7 importable). Install it up front.
+        pip install "notebook<7"
+        pip install --no-build-isolation "checklist==0.0.11" -c constraints.txt
         pip install $(ls dist/*.whl)${{ matrix.flavor }} -c constraints.txt
 
     - name: Download NLTK prerequisites

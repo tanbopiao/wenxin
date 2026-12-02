@@ -32,10 +32,14 @@ def _get_latest_torch_version() -> Tuple[str, str, str]:
 
     r = requests.get("https://api.github.com/repos/pytorch/pytorch/tags")
     assert r.ok
+    import re
+
     for tag_data in r.json():
         tag = tag_data["name"]
         if tag.startswith("v") and "-rc" not in tag:
-            # Tag should look like "vX.Y.Z"
+            # Tag should look like "vX.Y.Z"; skip non-release tags like "viable/...".
+            if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+                continue
             version = tuple(tag[1:].split("."))
             assert len(version) == 3, f"Bad parsed version '{version}'"
             break
