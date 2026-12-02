@@ -115,6 +115,8 @@ install :
 	$(TORCH_INSTALL)
 	pip install --upgrade pip
 	pip install pip-tools
+	# Pre-install notebook<7: checklist 0.0.11 setup.py pip-installs latest notebook at build time and calls notebook.nbextensions (removed in notebook 7).
+	pip install "notebook<7"
 	pip-compile requirements.in -o final_requirements.txt --allow-unsafe --rebuild --verbose
 	pip install -e . -r final_requirements.txt
 	# These nltk packages are used by the 'checklist' module.
