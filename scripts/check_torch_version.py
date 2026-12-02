@@ -30,21 +30,12 @@ def _get_current_installed_torch_version() -> Tuple[str, str, str]:
 def _get_latest_torch_version() -> Tuple[str, str, str]:
     import requests
 
-    r = requests.get("https://api.github.com/repos/pytorch/pytorch/tags")
+    # PyPI is a more stable source than the GitHub tag list, which is flooded
+    # with non-release tags (e.g. "viable/...").
+    r = requests.get("https://pypi.org/pypi/torch/json")
     assert r.ok
-    import re
-
-    for tag_data in r.json():
-        tag = tag_data["name"]
-        if tag.startswith("v") and "-rc" not in tag:
-            # Tag should look like "vX.Y.Z"; skip non-release tags like "viable/...".
-            if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
-                continue
-            version = tuple(tag[1:].split("."))
-            assert len(version) == 3, f"Bad parsed version '{version}'"
-            break
-    else:
-        raise RuntimeError("could not find latest stable release tag")
+    version = tuple(r.json()["info"]["version"].split("."))
+    assert len(version) == 3, f"Bad parsed version '{version}'"
     return cast(Tuple[str, str, str], version)
 
 
