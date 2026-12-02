@@ -42,7 +42,7 @@ defaults:
 jobs:
   changelog:
     name: CHANGELOG
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: github.event_name == 'pull_request'
 
     steps:
@@ -61,7 +61,7 @@ jobs:
 
   style:
     name: Style
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
     - uses: actions/checkout@v3
@@ -92,7 +92,7 @@ jobs:
       matrix:
         task:
         - name: Lint
-          runs_on: ubuntu-latest
+          runs_on: ubuntu-24.04
           coverage_report: false
           torch_platform: cpu
           run: |
@@ -100,7 +100,7 @@ jobs:
             make typecheck
 
         - name: CPU Tests
-          runs_on: ubuntu-latest
+          runs_on: ubuntu-24.04
           coverage_report: true
           torch_platform: cpu
           run: make test
@@ -112,7 +112,7 @@ jobs:
           run: make gpu-tests
 
         - name: Model Tests
-          runs_on: ubuntu-latest
+          runs_on: ubuntu-24.04
           coverage_report: true
           torch_platform: cpu
           run: |
@@ -217,7 +217,7 @@ jobs:
     name: Upload Coverage Report
     timeout-minutes: 5
     if: github.repository == 'allenai/allennlp' && (github.event_name == 'push' || github.event_name == 'pull_request')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [checks]
 
     steps:
@@ -256,7 +256,7 @@ jobs:
   build_package:
     name: Build Package
     timeout-minutes: 18
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v3
 
@@ -349,10 +349,10 @@ jobs:
     name: Test Package
     timeout-minutes: 10
     needs: [build_package]  # needs the package artifact created from 'build_package' job.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
-        python: ['3.7', '3.8', '3.9']
+        python: ['3.8', '3.9']
         # check that CLI remains working for all package flavors;
         # currently allennlp[checklist]==allennlp[all], so avoiding duplication on this
         flavor: ['', '[all]']
@@ -400,7 +400,7 @@ jobs:
     name: Docker (CUDA ${{ matrix.cuda }})
     timeout-minutes: 30
     if: github.repository == 'allenai/allennlp'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         cuda: ['11.3']
@@ -458,7 +458,7 @@ jobs:
     timeout-minutes: 15
     # Don't run for forks.
     if: github.repository == 'allenai/allennlp'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v3
 
@@ -617,7 +617,7 @@ jobs:
     needs: [style, checks, build_package, test_package, docker, docs]
     # Only publish to PyPI on releases and nightly builds to "allenai/allennlp" (not forks).
     if: github.repository == 'allenai/allennlp' && (github.event_name == 'release' || github.event_name == 'schedule')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
     - uses: actions/checkout@v3
