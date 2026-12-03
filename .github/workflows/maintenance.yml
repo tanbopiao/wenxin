@@ -1,0 +1,79 @@
+name: Maintenance Kernel
+
+# 保存仓维护内核：每日 08:17（CST）盯 CI 健康。
+# 已知衰减类自动开修复 PR（runner-pin），其余诊断开票待拍板；全绿静默。
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: maintenance-kernel
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Diagnose CI health
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MAINTENANCE_SUMMARY: /tmp/maintenance_summary.json
+        run: python scripts/maintenance_kernel.py
+
+      - name: Auto-fix known decay (runner pin)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/maintenance_summary.json ] || exit 0
+          NEEDS_FIX=$(python -c "import json;print(json.load(open('/tmp/maintenance_summary.json')).get('runner_pin_fix', False))")
+          [ "$NEEDS_FIX" = "True" ] || exit 0
+          git config user.name "wenxin-maintenance-kernel"
+          git config user.email "wenxin-kernel@users.noreply.github.com"
+          git checkout -b maintenance/pin-runner-image
+          sed -i 's/runs-on: ubuntu-latest/runs-on: ubuntu-24.04/g' .github/workflows/*.yml
+          git add .github/workflows/
+          if git diff --cached --quiet; then echo "nothing to fix"; exit 0; fi
+          git commit -m "maintenance: pin runner to ubuntu-24.04 (old Python dropped from 26.04 image)"
+          git push -f origin maintenance/pin-runner-image
+          gh pr create --title "维护内核：钉住运行镜像版本" \
+            --body "维护内核检出 CI 衰减（runner-pin 类）：GitHub 运行镜像升级后旧 Python 预编译包缺失。本 PR 钉住 ubuntu-24.04，属已知类自动修复，合并前请过目。" || true
+
+      - name: File diagnosis issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/maintenance_summary.json ] || exit 0
+          STATUS=$(python -c "import json;print(json.load(open('/tmp/maintenance_summary.json'))['status'])")
+          [ "$STATUS" = "green" ] && exit 0
+          BODY=$(cat /tmp/maintenance_summary.json)
+          EXISTING=$(gh issue list --label maintenance-kernel --state open --json number --jq 'length')
+          if [ "$EXISTING" -gt 0 ]; then
+            gh issue comment "$(gh issue list --label maintenance-kernel --state open --json number --jq '.[0].number')" \
+              --body "新一轮诊断（$(date -u +%FT%TZ)）：
+
+          \`\`\`json
+          $BODY
+          \`\`\`"
+          else
+            gh issue create --label maintenance-kernel \
+              --title "维护内核诊断：CI 衰减待拍板" \
+              --body "保存仓 CI 检出衰减，诊断如下（已知类附建议修法，未知类需人工研判）：
+
+          \`\`\`json
+          $BODY
+          \`\`\`"
+          fi
