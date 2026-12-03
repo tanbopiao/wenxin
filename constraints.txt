@@ -5,6 +5,8 @@ torch<1.13.0
 torchvision<0.14.0
 cached-path<1.2.0
 spacy<3.4
+# thinc wheels are built against numpy 1.x; numpy>=2 breaks the ABI
+numpy<1.24
 transformers<4.21
 filelock<3.8
 wandb<0.13.0

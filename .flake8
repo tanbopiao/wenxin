@@ -2,9 +2,11 @@
 max-line-length = 115
 
 # E203/W503 don't play well with black
+# E203: whitespace before : / W503: line break before binary operator
+# (kept out-of-line: newer flake8 rejects inline comments in this list)
 ignore =
-    E203  # whitespace before :
-    W503  # line break before binary operator
+    E203
+    W503
 
 exclude =
     build/**

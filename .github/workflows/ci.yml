@@ -174,8 +174,10 @@ jobs:
         source .venv/bin/activate
         git clone https://github.com/allenai/allennlp-models.git
         cd allennlp-models
-        # git checkout dependabot/pip/torch-gte-1.7.0-and-lt-1.13.0
-        pip install -e .[dev,all]
+        # Pin to the release matching the preserved allennlp 2.10.1; master
+        # now targets allennlp main and a newer stack.
+        git checkout v2.10.1
+        pip install -e .[dev,all] -c ../constraints.txt
 
     - name: Debug info
       run: |
@@ -187,7 +189,16 @@ jobs:
         source .venv/bin/activate
         python scripts/check_torch_version.py
 
+    - name: Pre-cache HuggingFace models (CPU)
+      if: matrix.task.torch_platform == 'cpu'
+      run: |
+        python scripts/prefetch_hf_models.py
+
     - name: ${{ matrix.task.name }}
+      env:
+        # The pinned transformers cannot follow the current huggingface.co
+        # redirect format; run against the pre-populated local cache instead.
+        TRANSFORMERS_OFFLINE: '1'
       run: |
         source .venv/bin/activate
         ${{ matrix.task.run }}
