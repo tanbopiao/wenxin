@@ -59,6 +59,8 @@ jobs:
           [ -f /tmp/maintenance_summary.json ] || exit 0
           STATUS=$(python -c "import json;print(json.load(open('/tmp/maintenance_summary.json'))['status'])")
           [ "$STATUS" = "green" ] && exit 0
+          # 标签缺失会让 gh issue create 被 422 拒绝（首跑已踩坑），这里先兜底补建
+          gh label create maintenance-kernel --color D93F0B --description "维护内核诊断：CI 衰减待拍板" --force || true
           BODY=$(cat /tmp/maintenance_summary.json)
           EXISTING=$(gh issue list --label maintenance-kernel --state open --json number --jq 'length')
           if [ "$EXISTING" -gt 0 ]; then
