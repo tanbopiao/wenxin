@@ -1,11 +1,10 @@
 name: Maintenance Kernel
 
-# 保存仓维护内核：每日 08:17（CST）盯 CI 健康。
+# 保存仓维护内核：盯 CI 健康。
+# 2026-12-05 起迁移至自托管内核（服务器 cron 每日 08:17 CST 驱动），本工作流仅保留手动触发兜底。
 # 已知衰减类自动开修复 PR（runner-pin），其余诊断开票待拍板；全绿静默。
 
 on:
-  schedule:
-    - cron: '17 0 * * *'
   workflow_dispatch:
 
 permissions:
