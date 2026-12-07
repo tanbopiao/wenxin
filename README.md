@@ -21,3 +21,10 @@ NLP框架在传统软件与 AI 系统转换过程中具有高价值：作为架�
 
 - 原项目：https://github.com/allenai/allennlp
 - 本分叉仅做保存与兼容维护，欢迎在上游继续参与贡献。
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
+<!-- PORTAL:END -->
