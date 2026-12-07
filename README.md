@@ -2,6 +2,8 @@
 
 > AllenNLP（AllenAI）：PyTorch 打造的 NLP 研究框架，配置化实验、模型注册、数据管道体系完整，NLP 研究工程化的标杆。
 
+[![遵循稷下公约](https://img.shields.io/badge/%E7%A8%B7%E4%B8%8B%E5%85%AC%E7%BA%A6-V1.0-4a7c59)](https://huodouai.com/agentcontent/charter.html) [![接入包](https://img.shields.io/badge/%E6%99%BA%E8%83%BD%E4%BD%93%E6%8E%A5%E5%8F%A3-spec.json-6b8e23)](https://huodouai.com/agentcontent/integrate.html)
+
 本仓是 [allenai/allennlp](https://github.com/allenai/allennlp) 的社区保存性分叉（community preservation fork），定位为**老仓兼容维护**：底层更新、不重写、接口冻结，保上游分支可落。
 
 ## 这是什么
