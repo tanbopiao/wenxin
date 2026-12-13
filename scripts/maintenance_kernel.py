@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import urllib.request
+from typing import List
 
 REPO = "tanbopiao/wenxin"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -48,7 +49,7 @@ def job_logs(job_id: int) -> str:
         return ""
 
 
-def classify(log_text: str) -> "list[str]":
+def classify(log_text: str) -> List[str]:
     classes = []
     if "was not found for Ubuntu" in log_text:
         classes.append("runner-pin")
