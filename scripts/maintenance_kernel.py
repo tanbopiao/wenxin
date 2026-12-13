@@ -48,7 +48,7 @@ def job_logs(job_id: int) -> str:
         return ""
 
 
-def classify(log_text: str) -> list[str]:
+def classify(log_text: str) -> "list[str]":
     classes = []
     if "was not found for Ubuntu" in log_text:
         classes.append("runner-pin")
