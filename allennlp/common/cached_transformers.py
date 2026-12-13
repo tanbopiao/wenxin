@@ -61,7 +61,6 @@ def get(
         want to initialize the architecture, like when you've already fine-tuned a model
         and are going to load the weights from a state dict elsewhere.
     """
-    global _model_cache
     spec = TransformerSpec(
         model_name,
         override_weights_file,
@@ -198,7 +197,6 @@ def get_tokenizer(model_name: str, **kwargs) -> transformers.PreTrainedTokenizer
 
     cache_key = (model_name, hash_object(kwargs))
 
-    global _tokenizer_cache
     tokenizer = _tokenizer_cache.get(cache_key, None)
     if tokenizer is None:
         tokenizer = transformers.AutoTokenizer.from_pretrained(
@@ -213,7 +211,5 @@ def _clear_caches():
     """
     Clears in-memory transformer and tokenizer caches.
     """
-    global _model_cache
-    global _tokenizer_cache
     _model_cache.clear()
     _tokenizer_cache.clear()

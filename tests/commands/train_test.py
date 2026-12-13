@@ -70,7 +70,6 @@ class TrainingDeviceLoggerOnBatchCallback(TrainerCallback):
         is_primary: bool = True,
         **kwargs,
     ) -> None:
-        global _seen_training_devices
         for tensor in trainer.model.parameters():
             _seen_training_devices.add(tensor.device)
 
@@ -164,7 +163,6 @@ class TestTrain(AllenNlpTestCase):
         params = copy.deepcopy(self.DEFAULT_PARAMS)
         params["trainer"]["callbacks"] = ["training_device_logger"]
 
-        global _seen_training_devices
         _seen_training_devices.clear()
         train_model(params, serialization_dir=os.path.join(self.TEST_DIR, "test_detect_gpu"))
         assert len(_seen_training_devices) == 1
@@ -182,7 +180,6 @@ class TestTrain(AllenNlpTestCase):
         params["trainer"]["callbacks"] = ["training_device_logger"]
         params["trainer"]["cuda_device"] = 0
 
-        global _seen_training_devices
         _seen_training_devices.clear()
         if torch.cuda.device_count() == 0:
             with pytest.raises(ConfigurationError):
@@ -201,7 +198,6 @@ class TestTrain(AllenNlpTestCase):
         params["trainer"]["callbacks"] = ["training_device_logger"]
         params["trainer"]["cuda_device"] = -1
 
-        global _seen_training_devices
         _seen_training_devices.clear()
         train_model(params, serialization_dir=os.path.join(self.TEST_DIR, "test_force_cpu"))
         assert len(_seen_training_devices) == 1

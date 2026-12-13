@@ -13,7 +13,6 @@
 
 import json
 import os
-import subprocess
 import sys
 import urllib.request
 
@@ -23,19 +22,25 @@ API = f"https://api.github.com/repos/{REPO}"
 
 
 def api(path: str) -> dict:
-    req = urllib.request.Request(f"{API}{path}", headers={
-        "Authorization": f"token {TOKEN}",
-        "Accept": "application/vnd.github+json",
-    })
+    req = urllib.request.Request(
+        f"{API}{path}",
+        headers={
+            "Authorization": f"token {TOKEN}",
+            "Accept": "application/vnd.github+json",
+        },
+    )
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
 
 
 def job_logs(job_id: int) -> str:
-    req = urllib.request.Request(f"{API}/actions/jobs/{job_id}/logs", headers={
-        "Authorization": f"token {TOKEN}",
-        "Accept": "application/vnd.github+json",
-    })
+    req = urllib.request.Request(
+        f"{API}/actions/jobs/{job_id}/logs",
+        headers={
+            "Authorization": f"token {TOKEN}",
+            "Accept": "application/vnd.github+json",
+        },
+    )
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             return resp.read().decode("utf-8", "replace")
@@ -76,11 +81,13 @@ def main() -> int:
         if job["conclusion"] not in ("failure", "cancelled"):
             continue
         classes = classify(job_logs(job["id"])[:200000])
-        diagnoses.append({
-            "job": job["name"],
-            "conclusion": job["conclusion"],
-            "classes": classes or ["unknown"],
-        })
+        diagnoses.append(
+            {
+                "job": job["name"],
+                "conclusion": job["conclusion"],
+                "classes": classes or ["unknown"],
+            }
+        )
 
     summary = {
         "status": "failed",
